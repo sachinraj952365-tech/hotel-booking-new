@@ -20,6 +20,7 @@ export default function DiningSection() {
     phone: "",
     guests: 2,
     reservationDate: new Date(),
+    reservationTime: "19:00",
     message: ""
   });
 
@@ -42,7 +43,7 @@ export default function DiningSection() {
       if (res.ok && data.success) {
         toast.success("Reservation confirmed! We will contact you shortly.");
         setIsModalOpen(false);
-        setFormData({ ...formData, message: "", name: "", email: "", phone: "" }); // Reset
+        setFormData({ ...formData, message: "", name: "", email: "", phone: "", reservationTime: "19:00" }); // Reset
       } else {
         toast.error(data.error || "Failed to make a reservation.");
       }
@@ -54,7 +55,7 @@ export default function DiningSection() {
   };
 
   return (
-    <section id="dining" className="py-32 bg-color-charcoal-900 text-white relative">
+    <section id="dining" className="py-32 bg-white text-color-charcoal-900 relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           
@@ -67,7 +68,7 @@ export default function DiningSection() {
             className="relative h-[600px] w-full"
           >
             <Image
-              src="/images/dining.png"
+              src="/images/dining_new.png"
               alt="Elegant dining at The English Country House"
               fill
               className="object-cover"
@@ -89,15 +90,15 @@ export default function DiningSection() {
             <h2 className="font-serif text-4xl md:text-5xl mb-8">
               A Symphony of Earth and Fire
             </h2>
-            <p className="font-light text-white/70 leading-relaxed mb-8">
+            <p className="font-light text-color-charcoal-800/80 leading-relaxed mb-8">
               Rooted in the philosophy of farm-to-table, dining at The English Country House is a celebration of the Himalayan terroir. Our executive chef curates seasonal tasting menus using organic produce from our own glasshouse and wild-foraged ingredients from the surrounding forests.
             </p>
 
-            <div className="border-y border-white/10 py-8 mb-10">
+            <div className="border-y border-color-charcoal-900/10 py-8 mb-10">
               <h3 className="font-serif text-2xl text-color-gold mb-6 text-center">Sample Tasting Menu</h3>
               
               <div className="space-y-6">
-                <div className="flex justify-between items-baseline border-b border-white/10 pb-2">
+                <div className="flex justify-between items-baseline border-b border-color-charcoal-900/10 pb-2">
                   <span className="font-serif text-lg">Wild Mushroom Consommé</span>
                   <span className="text-color-gold/80 font-sans text-sm tracking-widest">₹ 1,200</span>
                 </div>
@@ -204,6 +205,16 @@ export default function DiningSection() {
                     )}
                   </div>
                   <div>
+                    <label className="block font-sans text-xs tracking-widest uppercase text-white/50 mb-2">Time *</label>
+                    <input 
+                      required type="time" value={formData.reservationTime} onChange={e => setFormData({...formData, reservationTime: e.target.value})}
+                      className="w-full bg-white/5 border border-white/20 p-3 text-white focus:border-color-gold focus:outline-none transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
                     <label className="block font-sans text-xs tracking-widest uppercase text-white/50 mb-2">Guests *</label>
                     <div className="flex items-center w-full bg-white/5 border border-white/20 p-3 text-white focus-within:border-color-gold transition-colors">
                       <button type="button" onClick={() => setFormData({...formData, guests: Math.max(1, formData.guests - 1)})} className="px-2 hover:text-color-gold">-</button>
@@ -211,14 +222,13 @@ export default function DiningSection() {
                       <button type="button" onClick={() => setFormData({...formData, guests: Math.min(12, formData.guests + 1)})} className="px-2 hover:text-color-gold">+</button>
                     </div>
                   </div>
-                </div>
-
-                <div>
-                  <label className="block font-sans text-xs tracking-widest uppercase text-white/50 mb-2">Special Requests</label>
-                  <textarea 
-                    rows={3} value={formData.message} onChange={e => setFormData({...formData, message: e.target.value})}
-                    className="w-full bg-white/5 border border-white/20 p-3 text-white focus:border-color-gold focus:outline-none transition-colors resize-none"
-                  ></textarea>
+                  <div>
+                    <label className="block font-sans text-xs tracking-widest uppercase text-white/50 mb-2">Special Requests</label>
+                    <textarea 
+                      rows={2} value={formData.message} onChange={e => setFormData({...formData, message: e.target.value})}
+                      className="w-full bg-white/5 border border-white/20 p-3 text-white focus:border-color-gold focus:outline-none transition-colors resize-none"
+                    ></textarea>
+                  </div>
                 </div>
 
                 <button 

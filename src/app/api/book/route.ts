@@ -5,10 +5,10 @@ import DiningReservation from "@/models/DiningReservation";
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { name, email, phone, guests, reservationDate, message } = body;
+    const { name, email, phone, guests, reservationDate, reservationTime, message } = body;
 
     // Validate required fields
-    if (!name || !email || !phone || !guests || !reservationDate) {
+    if (!name || !email || !phone || !guests || !reservationDate || !reservationTime) {
       return NextResponse.json(
         { success: false, error: "Missing required fields" },
         { status: 400 }
@@ -23,6 +23,7 @@ export async function POST(req: Request) {
       phone,
       guests,
       reservationDate: new Date(reservationDate),
+      reservationTime,
       message,
       status: "pending"
     });

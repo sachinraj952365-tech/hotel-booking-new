@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -19,9 +20,8 @@ export default function Navigation() {
 
   const navLinks = [
     { name: "Experience", href: "#experience" },
-    { name: "Suites", href: "#suites" },
+    { name: "Rooms", href: "#rooms" },
     { name: "Dining", href: "#dining" },
-    { name: "Gallery", href: "#gallery" },
   ];
 
   return (
@@ -69,15 +69,21 @@ export default function Navigation() {
             >
               Book Now
             </Link>
+            <div className="flex items-center ml-4">
+              <ThemeToggle />
+            </div>
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            className={`md:hidden ${isScrolled ? "text-foreground" : "text-white"}`}
-            onClick={() => setIsMobileMenuOpen(true)}
-          >
-            <Menu size={28} />
-          </button>
+          {/* Mobile Menu Toggle & Theme */}
+          <div className="md:hidden flex items-center space-x-4">
+            <ThemeToggle />
+            <button
+              className={`${isScrolled ? "text-foreground" : "text-white"}`}
+              onClick={() => setIsMobileMenuOpen(true)}
+            >
+              <Menu size={28} />
+            </button>
+          </div>
         </div>
       </motion.nav>
 

@@ -9,48 +9,48 @@ const suites = [
   {
     id: "victorian-i",
     name: "Victorian Suite I",
-    description: "A sanctuary of old-world charm with sweeping views of the Doon Valley. Features an original restored fireplace and a private balcony.",
+    description: "OCCUPANCY - 2. Pets not allowed.",
     occupancy: "2 Adults",
     amenities: ["King Bed", "Private Balcony", "Fireplace", "Valley View"],
-    image: "/images/suite.png",
+    image: "/images/real_suite_1.jpg",
   },
   {
     id: "victorian-ii",
     name: "Victorian Suite II",
-    description: "Elegant, spacious, and bathed in natural light. This suite offers a perfect blend of Victorian aesthetics and modern luxury.",
-    occupancy: "2 Adults, 1 Child",
+    description: "OCCUPANCY - 02. Pets not allowed.",
+    occupancy: "2 Adults",
     amenities: ["King Bed", "Living Area", "Rain Shower", "Forest View"],
-    image: "/images/suite.png",
+    image: "/images/real_suite_2.jpg",
   },
   {
     id: "elizabeth-lodge",
     name: "Elizabeth Lodge",
-    description: "A standalone cottage offering ultimate privacy. Surrounded by ancient pines, it feels like a secret haven in the woods.",
-    occupancy: "4 Adults",
+    description: "OCCUPANCY - 02. Pet friendly.",
+    occupancy: "2 Adults",
     amenities: ["2 Bedrooms", "Private Garden", "Kitchenette", "Jacuzzi"],
-    image: "/images/suite.png",
+    image: "/images/real_suite_3.jpg",
   },
   {
     id: "charlotte-tree-house",
     name: "Charlotte Tree House",
-    description: "Elevate your stay—literally. Built among the treetops, this architectural marvel offers an immersive nature experience.",
+    description: "OCCUPANCY - 2. Pet friendly.",
     occupancy: "2 Adults",
     amenities: ["Queen Bed", "Panoramic Deck", "Glass Walls", "Stargazing Roof"],
-    image: "/images/suite.png",
+    image: "/images/real_suite_4.jpg",
   },
   {
     id: "charlotte-tree-house-ii",
     name: "Charlotte Tree House II",
-    description: "Our newest addition to the canopy. A larger treehouse featuring an outdoor heated plunge pool overlooking the mist-covered mountains.",
+    description: "OCCUPANCY - 2. Pet friendly.",
     occupancy: "2 Adults",
     amenities: ["King Bed", "Plunge Pool", "Outdoor Shower", "Canopy View"],
-    image: "/images/suite.png",
+    image: "/images/real_suite_5.jpg",
   },
 ];
 
 export default function SuitesSection() {
   return (
-    <section id="suites" className="py-32 bg-color-sand">
+    <section id="rooms" className="py-32 bg-color-sand">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row justify-between items-end mb-20">
           <div>
@@ -126,12 +126,20 @@ export default function SuitesSection() {
                   </ul>
                 </div>
                 
-                <Link
-                  href="#booking"
-                  className="inline-block px-8 py-4 border border-color-forest-900 text-color-forest-900 font-sans text-xs tracking-widest uppercase hover:bg-color-forest-900 hover:text-white transition-all duration-300 w-fit"
-                >
-                  Book Suite
-                </Link>
+                <div className="flex gap-4">
+                  <Link
+                    href="#booking"
+                    className="inline-block px-8 py-4 border border-color-wood-500 text-color-wood-500 font-sans text-xs tracking-widest uppercase hover:bg-color-wood-500 hover:text-white transition-all duration-300 w-fit"
+                  >
+                    Enquiry
+                  </Link>
+                  <Link
+                    href="#booking"
+                    className="inline-block px-8 py-4 bg-color-wood-500 text-white font-sans text-xs tracking-widest uppercase hover:bg-color-wood-600 transition-all duration-300 w-fit"
+                  >
+                    Explore
+                  </Link>
+                </div>
               </div>
             </motion.div>
           ))}

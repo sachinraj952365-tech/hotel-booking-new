@@ -6,6 +6,7 @@ export interface IDiningReservation extends Document {
   phone: string;
   guests: number;
   reservationDate: Date;
+  reservationTime: string;
   message?: string;
   status: "pending" | "confirmed" | "cancelled";
 }
@@ -17,6 +18,7 @@ const DiningReservationSchema: Schema = new Schema(
     phone: { type: String, required: true },
     guests: { type: Number, required: true, min: 1 },
     reservationDate: { type: Date, required: true },
+    reservationTime: { type: String, required: true },
     message: { type: String },
     status: {
       type: String,

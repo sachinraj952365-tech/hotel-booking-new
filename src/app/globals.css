@@ -1,30 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --color-forest-900: #1a2a22;
-  --color-forest-800: #253e32;
-  --color-charcoal-900: #121212;
-  --color-charcoal-800: #1f1f1f;
-  --color-wood-600: #8b5a2b;
-  --color-wood-500: #a67c52;
-  --color-warm-white: #fcfbf9;
-  --color-sand: #f4f0ec;
-  --color-gold: #c5a059;
+  --color-color-forest-900: #1a2a22;
+  --color-color-forest-800: #253e32;
+  --color-color-charcoal-900: #121212;
+  --color-color-charcoal-800: #1f1f1f;
+  --color-color-wood-600: #8b5a2b;
+  --color-color-wood-500: #a67c52;
+  --color-color-warm-white: #fcfbf9;
+  --color-color-sand: #f4f0ec;
+  --color-color-gold: #c5a059;
 
   --font-serif: var(--font-playfair);
   --font-sans: var(--font-inter);
 }
 
 :root {
-  --background: var(--color-warm-white);
-  --foreground: var(--color-charcoal-900);
+  --background: var(--color-color-warm-white);
+  --foreground: var(--color-color-charcoal-900);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: var(--color-forest-900);
-    --foreground: var(--color-warm-white);
-  }
+.dark {
+  --background: var(--color-color-forest-900);
+  --foreground: var(--color-color-warm-white);
 }
 
 body {
@@ -47,9 +45,9 @@ html {
   background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-wood-500);
+  background: var(--color-color-wood-500);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-wood-600);
+  background: var(--color-color-wood-600);
 }
