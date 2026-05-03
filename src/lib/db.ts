@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/english-country-house";
+const MONGODB_URI = process.env.MONGODB_URI;
 
 if (!MONGODB_URI) {
   throw new Error("Please define the MONGODB_URI environment variable inside .env.local");
@@ -22,15 +22,22 @@ async function connectToDatabase() {
       bufferCommands: false,
     };
 
-    cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongoose) => {
-      console.log("Connected to MongoDB successfully");
-      return mongoose;
-    });
+    try {
+      console.log("Attempting to connect to MongoDB Atlas...");
+      cached.promise = mongoose.connect(MONGODB_URI as string, opts).then((mongoose) => {
+        console.log("✅ Successfully connected to MongoDB Atlas");
+        return mongoose;
+      });
+    } catch (error) {
+      console.error("❌ Failed to initiate MongoDB connection:", error);
+      throw error;
+    }
   }
   
   try {
     cached.conn = await cached.promise;
   } catch (e) {
+    console.error("❌ MongoDB connection error:", e);
     cached.promise = null;
     throw e;
   }

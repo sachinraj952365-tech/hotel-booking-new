@@ -60,6 +60,7 @@ export async function POST(req: Request) {
     });
 
     await newBooking.save();
+    console.log("✅ Room Booking successfully saved to MongoDB Atlas. ID:", newBooking._id);
 
     return NextResponse.json({
       success: true,
